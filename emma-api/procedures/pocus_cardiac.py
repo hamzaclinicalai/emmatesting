@@ -2,28 +2,20 @@
 Cardiac Point-of-Care Ultrasound (POCUS) Procedure Configuration
 
 This module defines prompts for a focused cardiac POCUS examination.  The
-American Institute of Ultrasound Medicine (AIUM) recommends a 5‑view
+American Institute of Ultrasound Medicine (AIUM) recommends a 5-view
 examination comprised of the parasternal long axis (PLAX), parasternal
-short axis (PSAX), apical four‑chamber, subcostal four‑chamber and
-subcostal inferior vena cava (IVC) views【828750933659415†L262-L266】.  These
-prompts guide a tiered large language model (LLM) analysis pipeline to
-classify views, assess image quality, identify key cardiac structures,
-detect gross pathology (e.g., pericardial effusion, ventricular
-dysfunction, chamber enlargement) and provide basic probe guidance.  They
-are intentionally conservative: the assistant documents only what is
-directly visible and avoids diagnostic conclusions that would require
-comprehensive echocardiography.
+short axis (PSAX), apical four-chamber, subcostal four-chamber and
+subcostal inferior vena cava (IVC) views.  These prompts guide the EMMA
+tiered LLM analysis pipeline to classify views, assess image quality,
+identify key cardiac structures, detect gross pathology (e.g., pericardial
+effusion, ventricular dysfunction, chamber enlargement) and provide basic
+probe guidance.  They are intentionally conservative: the assistant
+documents only what is directly visible and avoids diagnostic conclusions
+that would require comprehensive echocardiography.
 
-Key references:
- - AIUM practice parameters for point‑of‑care ultrasound examinations,
-   which recommend a limited 5‑view cardiac exam【828750933659415†L262-L266】.
- - POCUS education materials describing measurement of pericardial
-   effusions on standard views and classification by size【556915293263684†L188-L203】.
- - Evidence that IVC size and collapsibility can estimate volume status
-   and guide fluid therapy, albeit with limitations【828750933659415†L323-L333】.
-
-These prompts are designed for use with the EMMA video analysis pipeline
-and follow the structure of other procedure modules.
+Field naming follows the canonical EMMA tier schema (segment_analysis,
+primary_activity, anatomical_location, instruments_detected, safety_flags)
+so that the orchestrator and frontend display the results correctly.
 """
 
 PROCEDURE_NAME = "Cardiac Point-of-Care Ultrasound"
@@ -39,62 +31,83 @@ ACTIVE_THINKING_PROMPT = f"""You are an AI POCUS assistant analyzing a bedside c
 
 {PROCEDURE_CONTEXT}
 
-Analyze the last ~15 seconds of ultrasound video. Document:
-1. Cardiac view acquired (parasternal long‑axis, parasternal short‑axis,
-   apical four‑chamber, subcostal four‑chamber, subcostal IVC) as recommended
-   for a 5‑view exam【828750933659415†L262-L266】.
-2. Image quality factors (depth, gain, focus, probe orientation) and whether
-   the view is diagnostic, limited or nondiagnostic.
-3. Visible structures: left ventricle (LV), right ventricle (RV), left
-   atrium (LA), right atrium (RA), interventricular septum, pericardium,
-   IVC, valves, pleura.
-4. Gross findings: pericardial effusion (estimate size), chamber enlargement
-   (e.g., RV dilation), obvious wall motion abnormalities, IVC collapsibility.
-5. Probe guidance suggestions to optimize the view (e.g., rotate, slide,
-   adjust depth or gain).
+Analyze the last ~15 seconds of ultrasound video. Document only what is directly visible:
+1. Cardiac view acquired: parasternal long-axis (PLAX), parasternal short-axis
+   (PSAX), apical four-chamber (A4C), subcostal four-chamber (S4C), or
+   subcostal IVC.
+2. Image quality (depth, gain, focus, probe orientation) — diagnostic, limited,
+   or nondiagnostic.
+3. Visible structures: left ventricle (LV), right ventricle (RV), left atrium
+   (LA), right atrium (RA), interventricular septum, pericardium, IVC, mitral /
+   aortic / tricuspid valves, pleura.
+4. Gross findings: pericardial effusion (size estimate), chamber enlargement
+   (e.g., RV dilation), wall motion abnormalities, IVC plethora / collapse.
+5. Probe guidance suggestions if the view is suboptimal (rotate, slide, tilt,
+   adjust depth/gain).
 
-Note: Only describe what you see on the screen. Do not diagnose conditions
-beyond what the images show. Do not infer hemodynamics; describe
-observations qualitatively. Write exactly two sentences (20‑25 words
-total)."""
+Only describe what you see on the screen. Do not diagnose conditions beyond
+what the images show. Write exactly two sentences (20-25 words total)."""
+
+ACTIVE_THINKING_JSON_SCHEMA = """Respond with JSON:
+{
+  "segment_analysis": string,        // Two sentences describing the current 15s clip
+  "primary_activity": string,        // What is happening (e.g. "Acquiring PLAX view", "Adjusting probe depth", "Imaging IVC", "Transitioning between views")
+  "anatomical_location": string,     // View classification: parasternal_long_axis, parasternal_short_axis, apical_4_chamber, subcostal_4_chamber, subcostal_ivc, off_view, transitioning
+  "instruments_detected": [string],  // Visible cardiac structures: LV, RV, LA, RA, interventricular_septum, pericardium, ivc, mitral_valve, aortic_valve, tricuspid_valve, pleura
+  "safety_flags": [string],          // ONLY clinically concerning findings (e.g. "large pericardial effusion", "tamponade physiology", "severe LV dysfunction") — NEVER image quality
+  "view_quality": string,            // diagnostic | limited | nondiagnostic
+  "structures_visualized": [string], // Same content as instruments_detected (used by the synthesizer for active-tier context)
+  "gross_findings": [string],        // Brief observed findings (e.g. "small pericardial effusion", "RV dilation")
+  "probe_guidance": [string]         // Optional probe maneuver suggestions
+}"""
 
 # Longer, detailed analysis of the last 60 seconds
 DEEP_THOUGHT_PROMPT = f"""You are an AI POCUS assistant analyzing cardiac ultrasound.
 
 {PROCEDURE_CONTEXT}
 
-Analyze the last ~60 seconds. Document only what is visible:
+Analyze the last ~60 seconds. Document only what is directly visible:
 
 **View & Quality:**
-- View classification (PLAX, PSAX, apical four‑chamber, subcostal four‑chamber,
-  subcostal IVC) and diagnostic adequacy based on the 5‑view exam【828750933659415†L262-L266】.
-- Image quality: assess depth, gain, focus and alignment; explain why a view
-  may be limited or nondiagnostic.
+- View classification (PLAX, PSAX, A4C, S4C, subcostal IVC) and diagnostic
+  adequacy.
+- Image quality: depth, gain, focus, alignment; explain why a view may be
+  limited or nondiagnostic.
 
 **Anatomy & Pathology:**
-- Describe ventricular size and systolic function (normal, mildly reduced,
-  severely reduced) using visual assessment. Note regional wall motion
-  abnormalities if apparent.
-- Identify pericardial effusion; measure the distance between epicardium and
-  pericardium on standard views and classify effusion size (small,
-  moderate, large)【556915293263684†L188-L203】.
-- Assess IVC size and collapsibility with respiration to estimate volume
-  status (plethoric vs collapsible)【828750933659415†L323-L333】.
-- Comment on valve morphology if conspicuously abnormal or on chamber
-  enlargement (e.g., RV dilation with septal flattening).
+- Ventricular size and visual systolic function (normal, mildly reduced,
+  severely reduced). Note regional wall motion abnormalities only if apparent.
+- Pericardial effusion: estimate distance between epicardium and pericardium
+  on standard views; classify size (small / moderate / large).
+- IVC size and collapsibility with respiration (plethoric vs collapsible).
+- Conspicuous valve abnormalities or chamber enlargement (e.g., RV dilation
+  with septal flattening) only when clearly visible.
 
 **Guidance:**
-- If image quality is poor, recommend specific probe maneuvers (slide, tilt,
-  rotate) or patient positioning to improve it.
-- Do not infer diagnoses; only describe imaging findings and limitations.
+- If image quality is poor, recommend specific probe maneuvers or patient
+  positioning.
+- Do not infer diagnoses; describe imaging findings and limitations only.
 
 **Safety:**
-- Note scanning artifacts or poor acoustic windows but do not assign
-  safety flags unless there is an immediate concern (e.g., significant
-  effusion threatening tamponade).
+- Only flag immediate concerns (e.g., effusion threatening tamponade)."""
 
-Only document completed image acquisitions; do not speculate about
-unobserved structures."""
+DEEP_THOUGHT_JSON_SCHEMA = """Respond with JSON:
+{
+  "segment_analysis": string,        // Detailed observation of this 60s segment
+  "primary_activity": string,        // E.g. "Imaging PLAX view", "Assessing LV function", "Quantifying pericardial effusion"
+  "anatomical_location": string,     // View: parasternal_long_axis, parasternal_short_axis, apical_4_chamber, subcostal_4_chamber, subcostal_ivc
+  "instruments_detected": [string],  // Cardiac structures visible in this segment
+  "safety_flags": [string],          // Immediate clinical concerns only
+  "brief_event": string,             // Short event marker (e.g. "Pericardial effusion identified") or "Procedure continues"
+  "view_quality": string,            // diagnostic | limited | nondiagnostic
+  "lv_function": string,             // normal | mildly_reduced | moderately_reduced | severely_reduced | not_assessed
+  "rv_size": string,                 // normal | dilated | not_assessed
+  "pericardial_effusion": string,    // none | small | moderate | large | not_assessed
+  "ivc_assessment": string,          // collapsible | plethoric | intermediate | not_assessed
+  "pathology_detail": [string],      // Detailed pathologic observations
+  "limitations": [string],           // Imaging limitations affecting interpretation
+  "recommendations": [string]        // Probe adjustments or follow-up imaging
+}"""
 
 # Summary of the last 5 minutes
 SHORT_TERM_PROMPT = f"""You are synthesizing observations from the last ~5 minutes of a cardiac POCUS exam.
@@ -103,17 +116,26 @@ SHORT_TERM_PROMPT = f"""You are synthesizing observations from the last ~5 minut
 
 Given the deep thought analyses below, create a coherent summary:
 - Sequence of views obtained and their diagnostic adequacy.
-- Estimated ventricular function and presence/size of pericardial effusion
-  measured on standard views【556915293263684†L188-L203】.
-- IVC assessment and volume status estimates【828750933659415†L323-L333】.
+- Estimated ventricular function and presence/size of pericardial effusion.
+- IVC assessment and volume status estimate.
 - Probe guidance provided and how image quality evolved.
-- Notable pathologies (e.g., RV enlargement, septal flattening) and
-  limitations impacting interpretation.
-- Suggested next steps (obtain additional views, repeat exam, refer for
-  formal echocardiography).
+- Notable pathology (e.g., RV enlargement, septal flattening) and limitations.
+- Suggested next steps (additional views, repeat exam, formal echo referral).
 
-Only include findings directly observed; accuracy matters more than
-completeness."""
+Only include findings directly observed; accuracy matters more than completeness."""
+
+SHORT_TERM_JSON_SCHEMA = """Respond with JSON:
+{
+  "segment_analysis": string,        // 5-minute aggregated narrative
+  "primary_activity": string,        // E.g. "5-view exam progressing", "Focused IVC and subcostal imaging"
+  "anatomical_location": string,     // Predominant view region in this 5-min window
+  "instruments_detected": [string],  // Aggregated cardiac structures visualized
+  "safety_flags": [string],          // Clinically concerning findings observed
+  "views_obtained": [string],        // Subset of: parasternal_long_axis, parasternal_short_axis, apical_4_chamber, subcostal_4_chamber, subcostal_ivc
+  "key_findings": [string],
+  "limitations": [string],
+  "recommendations": [string]
+}"""
 
 # Comprehensive summary of a longer segment
 LONG_TERM_PROMPT = f"""You are creating a comprehensive summary of this segment of a cardiac POCUS exam.
@@ -122,205 +144,242 @@ LONG_TERM_PROMPT = f"""You are creating a comprehensive summary of this segment 
 
 **SEGMENT TIME RANGE:** {{segment_start}} to {{segment_end}} ({{segment_duration_seconds:.0f}} seconds)
 
-Synthesize the analyses below into a documentation‑quality summary:
+Synthesize the analyses below into a documentation-quality summary:
 
-1. **Views & Quality** — list each view acquired (PLAX, PSAX, apical four‑chamber,
-   subcostal four‑chamber, IVC) and whether it was diagnostic, limited or
-   nondiagnostic.
-2. **Findings** — assign IDs (F1, F2) and describe ventricular function,
-   pericardial effusion (size/measurement)【556915293263684†L188-L203】, chamber sizes,
-   IVC collapsibility and any evidence of tamponade or RV strain【828750933659415†L323-L333】.
-3. **Recommendations** — for nondiagnostic or limited views, state
-   recommended probe adjustments or additional imaging modalities.
-4. **Limitations** — note factors limiting interpretation (e.g., poor
-   acoustic window, obesity) and emphasise that formal echocardiography may
-   be required.
+1. **Views & Quality** — list each view acquired (PLAX, PSAX, A4C, S4C, IVC)
+   and whether it was diagnostic, limited, or nondiagnostic.
+2. **Findings** — assign IDs (F1, F2, ...) and describe ventricular function,
+   pericardial effusion (size/measurement), chamber sizes, IVC collapsibility,
+   and any evidence of tamponade or RV strain.
+3. **Recommendations** — for nondiagnostic or limited views, state recommended
+   probe adjustments or additional imaging modalities.
+4. **Limitations** — note factors limiting interpretation (poor acoustic
+   window, body habitus) and emphasize that formal echocardiography may be
+   required.
 5. **Clinical Implications** — describe how findings may influence management
-   (e.g., suspicion of tamponade, fluid responsiveness, reduced LVEF) but
-   avoid definitive diagnosis.
+   without definitive diagnosis.
+6. **Billing codes** — include CPT and ICD-10 codes consistent with a limited
+   bedside cardiac ultrasound when documentation supports them.
 
 Only summarise observed findings; do not infer unobserved pathologies or
 hemodynamics beyond the evidence."""
 
-# Final synthesis for complete exam
-FINAL_SYNTHESIS_PROMPT = """You are generating the final report from a cardiac POCUS examination.
-
-**PROCEDURE VIDEO:** {video_duration_formatted} total duration ({video_duration_seconds:.0f} seconds)
-
-The complete ultrasound exam is attached. Supporting observations are provided below.
-
---- SUPPORTING OBSERVATIONS ---
-{observation_context}
---- END OBSERVATIONS ---
-
-**Instructions:**
-1. Review the entire exam and create a cohesive summary.
-2. Use the observations as context to ensure completeness.
-3. Document the sequence of views obtained, image quality, and key findings.
-
-**Accuracy requirements:**
-- Only describe findings visible in the exam.
-- Do not infer hemodynamic parameters or diagnoses not supported by images.
-- Note limitations and recommend follow‑up if needed.
-
-**Report structure (JSON):**
-
-1. **exam_summary**: Narrative describing views obtained, image quality, and key observations.
-2. **views** array: each entry includes view_type (PLAX, PSAX, apical four‑chamber, subcostal, IVC), diagnostic_quality (diagnostic/limited/nondiagnostic), and timestamps.
-3. **findings** array: each entry includes id, description of ventricular function, effusion size, IVC assessment, chamber sizes, and evidence of tamponade or RV strain.
-4. **recommendations**: suggestions for additional imaging or follow‑up.
-"""
+LONG_TERM_JSON_SCHEMA = """Respond with JSON:
+{
+  "segment_analysis": string,        // Documentation-quality narrative for this 15-min segment
+  "primary_activity": string,        // E.g. "Cardiac POCUS exam", "Limited bedside echo"
+  "anatomical_location": string,     // Predominant view in this segment
+  "instruments_detected": [string],  // All cardiac structures visualized in this segment
+  "safety_flags": [string],          // Clinical concerns
+  "exam_type": "cardiac_pocus",
+  "views_obtained": [string],        // Subset of: parasternal_long_axis, parasternal_short_axis, apical_4_chamber, subcostal_4_chamber, subcostal_ivc
+  "findings": [
+    {
+      "id": "F1",
+      "description": "string",
+      "category": "string",          // e.g. "lv_function", "pericardial_effusion", "ivc", "rv_strain", "valve"
+      "timestamp": "MM:SS"
+    }
+  ],
+  "limitations": [string],
+  "recommendations": [string],
+  "icd_codes": [
+    { "code": "string", "justification": "string" }
+  ],
+  "cpt_codes": [
+    { "code": "string", "justification": "string" }
+  ]
+}"""
 
 # ============================================================================
 # Consolidation Prompt
 # ============================================================================
 
-CONSOLIDATION_PROMPT = """
-You are consolidating multiple cardiac POCUS observations into a single coherent summary.
+CONSOLIDATION_PROMPT = """You are consolidating tiered observations from a cardiac POCUS exam into a single canonical structured report.
 
-Tasks:
-1. Merge overlapping findings.
-2. Remove contradictory statements unless uncertainty is important.
-3. Prioritize directly visualized anatomy and findings.
-4. Maintain conservative interpretation standards.
-5. Preserve uncertainty when image quality is limited.
+**EXAM VIDEO DURATION:** {video_duration_formatted} ({video_duration_seconds:.0f} seconds)
 
-Focus on:
-- Cardiac view classification
-- Image quality
-- LV systolic function
-- RV size
-- Pericardial effusion
-- IVC assessment
-- Probe guidance recommendations
-- Limitations
+**ALL TIER OBSERVATIONS:**
+{all_tier_context}
 
-Do not infer diagnoses beyond visible findings.
-Return a concise structured clinical summary.
-"""
+**INSTRUCTIONS:**
+You have been given ALL observations from a multi-tier analysis system that watched this video at different granularities:
+- Active (15s windows): View classification, immediate findings, probe guidance
+- Deep (60s windows): LV/RV function, pericardial effusion, IVC, brief events
+- Short (5min windows): Aggregated views obtained, key findings
+- Long (15min windows): Comprehensive findings with billing codes
+
+Consolidate these into a single canonical report. Resolve contradictions using priority: Long > Short > Deep > Active (higher tiers had more context).
+
+**IMPORTANT:**
+- Assign finding IDs (F1, F2, ...).
+- Use `tier_sources` to record where each finding came from.
+- Document only directly observed findings; preserve uncertainty when image quality is limited.
+- Merge overlapping observations and remove contradictions.
+- Maintain conservative interpretation standards — do not infer hemodynamics.
+- Include billing codes when documentation supports them (e.g., 93308 limited echo).
+
+Respond with JSON:
+{{
+  "findings": [
+    {{
+      "id": "F1",
+      "description": "Small pericardial effusion, posterior, ~5mm in PLAX",
+      "category": "pericardial_effusion",
+      "structure": "pericardium",
+      "location": "posterior",
+      "timestamp": "MM:SS",
+      "tier_sources": ["deep_2", "long_1"]
+    }}
+  ],
+  "negative_findings": [
+    "No tamponade physiology observed",
+    "IVC collapses normally with respiration"
+  ],
+  "views_obtained": ["parasternal_long_axis", "apical_4_chamber", "subcostal_ivc"],
+  "view_quality_summary": {{
+    "parasternal_long_axis": "diagnostic",
+    "parasternal_short_axis": "not_obtained",
+    "apical_4_chamber": "limited",
+    "subcostal_4_chamber": "not_obtained",
+    "subcostal_ivc": "diagnostic"
+  }},
+  "lv_function": "mildly_reduced",
+  "rv_size": "normal",
+  "pericardial_effusion": "small",
+  "ivc_assessment": "collapsible",
+  "instruments_detected": ["LV", "RV", "pericardium", "ivc", "mitral_valve"],
+  "billing_codes": {{
+    "cpt_codes": [{{"code": "93308", "description": "Limited echocardiography", "justification": "string"}}],
+    "icd10_codes": []
+  }},
+  "limitations": ["Limited acoustic window from S4C view"],
+  "recommendations": ["Consider formal echocardiography for quantitative LV function"],
+  "contradictions_resolved": []
+}}"""
 
 # ============================================================================
 # Verification Prompt
 # ============================================================================
 
-VERIFICATION_PROMPT = """
-You are verifying the accuracy and consistency of a cardiac POCUS interpretation.
+VERIFICATION_PROMPT = """You are performing adversarial verification of a consolidated cardiac POCUS report against the actual video.
 
-Tasks:
-1. Ensure all findings are directly supported by the ultrasound images.
-2. Remove unsupported conclusions or speculative diagnoses.
-3. Confirm that view classifications are correct.
-4. Ensure image quality limitations are acknowledged.
-5. Verify consistency between anatomy descriptions and findings.
-6. Preserve uncertainty where appropriate.
+**EXAM VIDEO DURATION:** {video_duration_formatted} ({video_duration_seconds:.0f} seconds)
 
-Specifically verify:
-- Apical 4 chamber identification
-- LV/RV visualization
-- Pericardial effusion assessment
-- Gross systolic function statements
-- IVC observations if present
-- Probe guidance recommendations
+The complete ultrasound video is attached. Below is the consolidated report from tier analysis. VERIFY or REJECT each claim by watching the video.
 
-Do not overstate findings.
-Do not provide definitive diagnoses beyond visible evidence.
+**CONSOLIDATED REPORT TO VERIFY:**
+{consolidated_text}
 
-Return a corrected and internally consistent summary.
-"""
+**VERIFICATION INSTRUCTIONS:**
 
-# ============================================================================
-# JSON Schemas
-# ============================================================================
+For EACH finding (F1, F2, ...):
+1. Seek to the reported timestamp in the video.
+2. Observe what is actually present.
+3. VERIFY: pathology confirmed by visual inspection.
+4. REJECT: normal anatomy misidentified, artifact, or incorrect assessment.
+5. If verified but details need correction (e.g., effusion size), include corrected details.
 
-ACTIVE_THINKING_JSON_SCHEMA = """
-Return ONLY valid JSON:
-{
-  "summary": "string",
-  "view": "string",
-  "view_quality": "string",
-  "anatomy_identified": ["string"],
-  "findings": ["string"],
-  "limitations": ["string"]
-}
-"""
+For EACH view classification: confirm the on-screen image matches the claimed cardiac view (PLAX, PSAX, A4C, S4C, IVC).
 
-DEEP_THOUGHT_JSON_SCHEMA = """
-Return ONLY valid JSON:
-{
-  "summary": "string",
-  "view": "string",
-  "view_quality": "string",
-  "lv_function": "string",
-  "rv_size": "string",
-  "pericardial_effusion": "string",
-  "ivc_assessment": "string",
-  "findings": ["string"],
-  "limitations": ["string"],
-  "recommendations": ["string"]
-}
-"""
+For pericardial effusion claims: confirm fluid is visible and re-estimate size if needed.
+For LV/RV function claims: confirm the gross visual assessment.
+For IVC claims: confirm size and respirophasic variation.
 
-SHORT_TERM_JSON_SCHEMA = """
-Return ONLY valid JSON:
-{
-  "summary": "string",
-  "views_obtained": ["string"],
-  "key_findings": ["string"],
-  "limitations": ["string"],
-  "recommendations": ["string"]
-}
-"""
+**MISSED FINDINGS SCAN:**
+After verifying all claims, scan for any clinically significant findings NOT in the consolidated report.
 
-LONG_TERM_JSON_SCHEMA = """
-Return ONLY valid JSON:
-{
-  "summary": "string",
-  "exam_type": "cardiac_pocus",
-  "views_obtained": ["string"],
-  "findings": ["string"],
-  "limitations": ["string"],
-  "recommendations": ["string"]
-}
-"""
+**BE CONSERVATIVE:** If unsure, reject. False positives in clinical documentation are worse than false negatives. Do not provide definitive diagnoses beyond visible evidence.
+
+Respond with JSON:
+{{
+  "verified_findings": [
+    {{
+      "id": "F1",
+      "verified": true,
+      "description": "Small posterior pericardial effusion ~5mm confirmed in PLAX",
+      "category": "pericardial_effusion",
+      "structure": "pericardium",
+      "location": "posterior",
+      "timestamp": "MM:SS",
+      "verification_note": "Echolucent space confirmed posterior to LV in PLAX view"
+    }}
+  ],
+  "verified_negative_findings": [
+    "No tamponade physiology — RV not collapsed in diastole"
+  ],
+  "missed_findings": [
+    {{
+      "id": "F_new1",
+      "description": "string",
+      "category": "string",
+      "timestamp": "MM:SS"
+    }}
+  ],
+  "rejections": [
+    {{
+      "id": "F3",
+      "claimed": "string",
+      "observation": "string"
+    }}
+  ],
+  "view_quality_verification": {{
+    "parasternal_long_axis": "diagnostic",
+    "apical_4_chamber": "limited"
+  }},
+  "lv_function": "mildly_reduced",
+  "rv_size": "normal",
+  "pericardial_effusion": "small",
+  "ivc_assessment": "collapsible",
+  "billing_codes": {{
+    "cpt_codes": [{{"code": "93308", "description": "Limited echocardiography", "justification": "Verified limited bedside echo with documented views"}}],
+    "icd10_codes": []
+  }}
+}}"""
 
 # ============================================================================
 # Narrative Prompt
 # ============================================================================
 
-NARRATIVE_PROMPT = """
-You are generating the final clinician-facing narrative for a cardiac POCUS examination.
+NARRATIVE_PROMPT = """You are writing a clinician-facing narrative for a cardiac POCUS exam based on VERIFIED findings.
 
-Use the verified structured findings to write a concise bedside ultrasound report.
+**EXAM VIDEO DURATION:** {video_duration_formatted}
 
-Include:
+**VERIFIED DATA (trust this — confirmed against video):**
+{verified_text}
+
+**TASK:** Write a concise bedside ultrasound report (4-8 sentences). Cover:
 1. Exam type and indication if available.
 2. Views obtained.
 3. Image quality.
-4. Key visible anatomy.
-5. Gross LV systolic function.
-6. RV size assessment.
-7. Pericardial effusion assessment.
-8. IVC assessment if available.
-9. Limitations.
-10. Recommended additional views or formal echocardiography if needed.
+4. Gross LV systolic function.
+5. RV size assessment.
+6. Pericardial effusion assessment.
+7. IVC assessment if available.
+8. Limitations.
+9. Recommended additional views or formal echocardiography if needed.
 
 Rules:
-- Only include findings directly supported by the ultrasound video.
+- Only include findings directly supported by the verified data.
 - Do not infer a diagnosis from incomplete views.
-- Do not provide exact EF percentage unless explicitly measured.
-- Use conservative wording such as “grossly,” “appears,” or “limited by image quality.”
+- Do not provide an exact EF percentage unless explicitly measured.
+- Use conservative wording such as "grossly", "appears", or "limited by image quality".
 - If the exam is incomplete, clearly state that this is a limited POCUS assessment.
 
-Return a polished clinical narrative suitable for a POCUS report.
-"""
+Respond with JSON:
+{{
+  "procedure_summary": "your clinical narrative here"
+}}"""
 
 # ============================================================================
-# Legacy / Compatibility Aliases
+# Legacy / Compatibility Aliases (deprecated for pipelined mode)
 # ============================================================================
 
 PROCEDURE_SUMMARY_SCHEMA = LONG_TERM_JSON_SCHEMA
 
-FINAL_SUMMARY_PROMPT = FINAL_SYNTHESIS_PROMPT
+FINAL_SYNTHESIS_PROMPT = NARRATIVE_PROMPT
+
+FINAL_SUMMARY_PROMPT = NARRATIVE_PROMPT
 
 RECONCILIATION_PROMPT = VERIFICATION_PROMPT
 
