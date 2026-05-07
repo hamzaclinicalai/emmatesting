@@ -1,0 +1,5 @@
+{
+  "productName": "EMMA General Surgery",
+  "identifier": "com.emma.general-surgery",
+  "app": { "windows": [{ "title": "EMMA - General Surgery (Laparoscopic)" }] }
+}

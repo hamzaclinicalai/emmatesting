@@ -1,0 +1,41 @@
+{
+  "name": "emma-tauri",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc ^&^& vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "dev:arthro": "cross-env VITE_FIELD_OF_USE=arthro_ortho tauri dev",
+    "dev:mako": "cross-env VITE_FIELD_OF_USE=mako_robotics tauri dev",
+    "dev:gensurg": "cross-env VITE_FIELD_OF_USE=general_surgery tauri dev",
+    "dev:endo": "cross-env VITE_FIELD_OF_USE=flexible_endoscopy tauri dev",
+    "dev:igt": "cross-env VITE_FIELD_OF_USE=igt tauri dev",
+    "dev:ophthalmic": "cross-env VITE_FIELD_OF_USE=ophthalmic tauri dev",
+    "dev:pocus": "cross-env VITE_FIELD_OF_USE=pocus tauri dev"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-dialog": "^2.6.0",
+    "@tauri-apps/plugin-fs": "^2.4.5",
+    "@tauri-apps/plugin-opener": "^2",
+    "@tauri-apps/plugin-sql": "^2.3.2",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.7",
+    "lucide-react": "^0.575.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/jspdf": "^2.0.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "cross-env": "^10.1.0",
+    "typescript": "~5.8.3",
+    "vite": "^7.0.4"
+  }
+}

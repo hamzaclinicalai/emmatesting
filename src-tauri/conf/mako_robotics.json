@@ -1,0 +1,5 @@
+{
+  "productName": "EMMA Mako Robotics",
+  "identifier": "com.emma.mako-robotics",
+  "app": { "windows": [{ "title": "EMMA - Orthopedic Robotics (Mako)" }] }
+}

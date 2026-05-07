@@ -1,0 +1,5 @@
+{
+  "productName": "EMMA Ophthalmic",
+  "identifier": "com.emma.ophthalmic",
+  "app": { "windows": [{ "title": "EMMA - Ophthalmic & Microsurgical" }] }
+}

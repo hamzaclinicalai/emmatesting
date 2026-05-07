@@ -1,0 +1,5 @@
+{
+  "productName": "EMMA IGT",
+  "identifier": "com.emma.igt",
+  "app": { "windows": [{ "title": "EMMA - Image-Guided Therapy" }] }
+}

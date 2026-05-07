@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+._*
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# GCS upload cache (machine-specific)
+.gcs-cache.json
+
+# Frontend env (machine-specific)
+.env
+
+# Test videos (large binaries)
+videos/
+
+# Generated reports/PDFs
+exports/
+
+# Rust build artifacts
+src-tauri/target/
+
+# Backend secrets & runtime
+emma-api/.env
+emma-api/service-account.json
+emma-api/venv/
+emma-api/__pycache__/
+emma-api/**/__pycache__/
+emma-api/.pytest_cache/

@@ -1,0 +1,5 @@
+{
+  "productName": "EMMA Endoscopy",
+  "identifier": "com.emma.flexible-endoscopy",
+  "app": { "windows": [{ "title": "EMMA - Flexible Endoscopy" }] }
+}

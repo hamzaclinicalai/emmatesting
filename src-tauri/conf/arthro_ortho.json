@@ -1,0 +1,5 @@
+{
+  "productName": "EMMA Arthroscopy",
+  "identifier": "com.emma.arthro-ortho",
+  "app": { "windows": [{ "title": "EMMA - Orthopedic & Arthroscopic" }] }
+}
