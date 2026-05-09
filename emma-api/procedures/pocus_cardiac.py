@@ -232,56 +232,67 @@ Return a corrected and internally consistent summary.
 # JSON Schemas
 # ============================================================================
 
-ACTIVE_THINKING_JSON_SCHEMA = """
-Return ONLY valid JSON:
+ACTIVE_THINKING_JSON_SCHEMA = """Respond with JSON:
 {
-  "summary": "string",
-  "view": "string",
-  "view_quality": "string",
-  "anatomy_identified": ["string"],
-  "findings": ["string"],
-  "limitations": ["string"]
-}
-"""
+  "segment_analysis": string,        // Two sentences (20-25 words) describing what is currently visible on the ultrasound
+  "primary_activity": string,        // What is happening (view acquisition, probe optimization, measurement, etc.)
+  "anatomical_location": string,     // Cardiac structure focus (LV, RV, LA, RA, valves, pericardium, IVC)
+  "view": string,                    // PLAX, PSAX, apical_4C, subcostal_4C, subcostal_IVC, or indeterminate
+  "view_quality": string,            // diagnostic, limited, nondiagnostic
+  "anatomy_identified": [string],    // Visible structures
+  "findings": [string],              // Observed findings (effusion, chamber dilation, wall motion, IVC collapsibility)
+  "limitations": [string],           // Image quality factors limiting interpretation
+  "instruments_detected": [string],  // Ultrasound probe type if identifiable (e.g., phased_array)
+  "safety_flags": [string]           // ONLY clinical concerns (e.g., suspected tamponade) — NEVER image artifacts
+}"""
 
-DEEP_THOUGHT_JSON_SCHEMA = """
-Return ONLY valid JSON:
+DEEP_THOUGHT_JSON_SCHEMA = """Respond with JSON:
 {
-  "summary": "string",
-  "view": "string",
-  "view_quality": "string",
-  "lv_function": "string",
-  "rv_size": "string",
-  "pericardial_effusion": "string",
-  "ivc_assessment": "string",
-  "findings": ["string"],
-  "limitations": ["string"],
-  "recommendations": ["string"]
-}
-"""
+  "segment_analysis": string,        // Detailed observation of this 60-second segment
+  "primary_activity": string,        // Key activities observed (views acquired, optimizations, measurements)
+  "anatomical_location": string,     // Cardiac structures examined
+  "instruments_detected": [string],  // Probe(s) used if identifiable
+  "safety_flags": [string],          // ONLY clinical concerns
+  "brief_event": string,             // 3-5 word summary of key event (only if a notable view/finding completed)
+  "view": string,                    // PLAX, PSAX, apical_4C, subcostal_4C, subcostal_IVC, or mixed
+  "view_quality": string,            // diagnostic, limited, nondiagnostic
+  "lv_function": string,             // normal, mildly_reduced, moderately_reduced, severely_reduced, indeterminate
+  "rv_size": string,                 // normal, dilated, indeterminate
+  "pericardial_effusion": string,    // none, small, moderate, large, indeterminate (with measurement if visible)
+  "ivc_assessment": string,          // collapsible, plethoric, indeterminate (with size if visible)
+  "findings": [string],              // Observed findings
+  "limitations": [string],           // Image quality limitations
+  "recommendations": [string]        // Probe maneuvers or additional views to obtain
+}"""
 
-SHORT_TERM_JSON_SCHEMA = """
-Return ONLY valid JSON:
+SHORT_TERM_JSON_SCHEMA = """Respond with JSON:
 {
-  "summary": "string",
-  "views_obtained": ["string"],
-  "key_findings": ["string"],
-  "limitations": ["string"],
-  "recommendations": ["string"]
-}
-"""
+  "segment_analysis": string,        // Synthesized summary of 5-minute segment
+  "primary_activity": string,        // Key activities across this window
+  "anatomical_location": string,     // Cardiac regions covered
+  "instruments_detected": [string],  // Probes/equipment observed
+  "safety_flags": [string],          // ONLY clinical concerns
+  "views_obtained": [string],        // Views acquired in this window
+  "key_findings": [string],          // Notable findings
+  "limitations": [string],
+  "recommendations": [string]
+}"""
 
-LONG_TERM_JSON_SCHEMA = """
-Return ONLY valid JSON:
+LONG_TERM_JSON_SCHEMA = """Respond with JSON:
 {
-  "summary": "string",
+  "segment_analysis": string,        // Comprehensive segment summary
+  "primary_activity": string,        // Key activities
+  "anatomical_location": string,     // Cardiac regions covered
+  "instruments_detected": [string],
+  "safety_flags": [string],          // ONLY clinical concerns (e.g., tamponade physiology, severe RV strain)
   "exam_type": "cardiac_pocus",
-  "views_obtained": ["string"],
-  "findings": ["string"],
-  "limitations": ["string"],
-  "recommendations": ["string"]
-}
-"""
+  "views_obtained": [string],        // PLAX, PSAX, apical_4C, subcostal_4C, subcostal_IVC
+  "findings": [string],
+  "limitations": [string],
+  "recommendations": [string],
+  "icd_codes": [{"code": string, "justification": string}],
+  "cpt_codes": [{"code": string, "justification": string}]
+}"""
 
 # ============================================================================
 # Narrative Prompt
