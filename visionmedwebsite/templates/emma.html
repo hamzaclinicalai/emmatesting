@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}EMMA® Procedural Intelligence Platform — VisionMed{% endblock %}
+
+{% block content %}
+    <!-- Page hero -->
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <img src="{{ url_for('static', filename='images/emmalogotransparent.webp') }}" alt="EMMA Logo" class="hero-main-logo" />
+            <p>EMMA<sup>&reg;</sup> converts procedural video into structured documentation, workflow intelligence, analytics, and time&#8209;stamped procedural insights.</p>
+            <div class="hero-chips">
+                <span class="chip">Device agnostic</span>
+                <span class="chip">Procedure agnostic</span>
+                <span class="chip">OEM integrated</span>
+                <span class="chip">Enterprise deployable</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Foundational Capabilities -->
+    <section class="capabilities" id="capabilities">
+        <div class="section-header reveal" data-delay="0">
+            <h2>Platform Capabilities</h2>
+        </div>
+        <div class="capabilities-grid">
+            <div class="capability-card">
+                <h3><span>Continuous</span><br><span>Case Analysis</span></h3>
+                <p>Analyzes each procedure as a continuous process — identifying actions, steps, and transitions across the full case rather than isolated frames.</p>
+            </div>
+            <div class="capability-card">
+                <h3><span>Phase &amp; Event</span><br><span>Detection</span></h3>
+                <p>Identifies procedural phases and events over time, producing structured, time&#8209;stamped context for documentation and review.</p>
+            </div>
+            <div class="capability-card">
+                <h3><span>Case</span><br><span>Continuity</span></h3>
+                <p>Maintains case&#8209;specific context from start to finish, supporting accurate, clinician&#8209;reviewed outputs for every procedure.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fields of use -->
+    <section class="use-cases" id="use-cases">
+        <div class="section-header reveal" data-delay="0">
+            <h2>Fields of Use</h2>
+            <p class="section-subtitle">Ten separately licensable fields of use. Robotically controlled platforms are licensed under FOU&nbsp;1 regardless of anatomic site.</p>
+        </div>
+        <div class="section-content">
+            <div class="fields-grid" aria-label="Fields of use">
+                <a class="field-card reveal" data-delay="0" href="/fields-of-use#fou-1">Robotic&#8209;Assisted Surgery &amp; Endoluminal Navigation</a>
+                <a class="field-card reveal" data-delay="40" href="/fields-of-use#fou-2">Manual Laparoscopic &amp; Rigid&#8209;Endoscopic Surgery</a>
+                <a class="field-card reveal" data-delay="80" href="/fields-of-use#fou-3">Gastrointestinal Endoscopy</a>
+                <a class="field-card reveal" data-delay="120" href="/fields-of-use#fou-4">Pulmonary Endoscopy</a>
+                <a class="field-card reveal" data-delay="160" href="/fields-of-use#fou-5">Image&#8209;Guided Therapy</a>
+                <a class="field-card reveal" data-delay="200" href="/fields-of-use#fou-6">Arthroscopy</a>
+                <a class="field-card reveal" data-delay="240" href="/fields-of-use#fou-7">Ophthalmology</a>
+                <a class="field-card reveal" data-delay="280" href="/fields-of-use#fou-8">Neurosurgery &amp; Spine</a>
+                <a class="field-card reveal" data-delay="320" href="/fields-of-use#fou-9">ENT &amp; Head &amp; Neck</a>
+                <a class="field-card reveal" data-delay="360" href="/fields-of-use#fou-10">Ultrasound &amp; Point&#8209;of&#8209;Care Imaging</a>
+            </div>
+            <div class="center-cta">
+                <a href="/fields-of-use" class="btn btn-secondary">View Field-of-Use Details</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integration & deployment -->
+    <section class="integration" id="integration">
+        <div class="section-header reveal" data-delay="0">
+            <h2>Integration &amp; Deployment</h2>
+        </div>
+        <div class="section-content">
+            <div class="info-grid">
+                <div class="info-card reveal" data-delay="0">
+                    <div class="info-card-header">
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M4 7.5c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v9c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2v-9Z" stroke="currentColor" stroke-width="1.6"/>
+                                <path d="M10 10h4M8.5 13h7M10 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Plugs into existing video feeds</h3>
+                    </div>
+                    <p>Works with any medical device video output — endoscopy towers, robotic system feeds, in&#8209;room cameras, and first&#8209;person perspectives. No hardware redesign required.</p>
+                </div>
+
+                <div class="info-card reveal" data-delay="80">
+                    <div class="info-card-header">
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 3v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                                <path d="M8.5 7.5 12 11l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6 14.5v4c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Enterprise deployable</h3>
+                    </div>
+                    <p>Deploys as a lightweight edge, cloud, or hybrid layer with minimal IT overhead — compatible with enterprise governance requirements from day one.</p>
+                </div>
+
+                <div class="info-card reveal" data-delay="160">
+                    <div class="info-card-header">
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 12a4 4 0 1 0-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                                <path d="M12 12a4 4 0 1 0 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                                <path d="M4 21c.8-3.3 4-6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                                <path d="M20 21c-.8-3.3-4-6-8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Existing workflow compatible</h3>
+                    </div>
+                    <p>Designed for clinician&#8209;in&#8209;the&#8209;loop review and collaboration across sites and teams — without changing how procedures are performed.</p>
+                </div>
+
+                <div class="info-card reveal" data-delay="240">
+                    <div class="info-card-header">
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 22s8-3.5 8-10V6l-8-3-8 3v6c0 6.5 8 10 8 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                                <path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>Modular and API-enabled</h3>
+                    </div>
+                    <p>Modular architecture with API&#8209;enabled outputs. Edge, cloud, or hybrid options with no vendor lock&#8209;in and controlled data handling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Multimodal -->
+    <section class="multimodal" id="multimodal">
+        <div class="section-header reveal" data-delay="0">
+            <h2>Multimodal by Design</h2>
+        </div>
+        <div class="section-content">
+            <div class="modality-grid">
+                <div class="modality-card reveal" data-delay="40">
+                    <div class="modality-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M4 7.5c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v9c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2v-9Z" stroke="currentColor" stroke-width="1.6"/>
+                            <path d="M10 9.5 15 12l-5 2.5v-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Video</h3>
+                    <p>Primary and auxiliary procedure views, including endoscopy, in&#8209;room cameras, and other clinical sources.</p>
+                </div>
+
+                <div class="modality-card reveal" data-delay="80">
+                    <div class="modality-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 0 0-6 0v4a3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="1.6"/>
+                            <path d="M19 11a7 7 0 0 1-14 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                            <path d="M12 18v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>Audio</h3>
+                    <p>Speech and ambient signals that provide procedural context, intent, and team coordination.</p>
+                </div>
+
+                <div class="modality-card reveal" data-delay="120">
+                    <div class="modality-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M7 3h8l2 2v16c0 1.1-.9 2-2 2H7c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="M8 9h8M8 12h8M8 15h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>EHR data</h3>
+                    <p>Patient context and documentation fields to enrich structured outputs and downstream reporting.</p>
+                </div>
+
+                <div class="modality-card reveal" data-delay="160">
+                    <div class="modality-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M9 2h6v3h3v6h-3v3H9v-3H6V5h3V2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="M7 17h10v5H7v-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="M9 19h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>Device data</h3>
+                    <p>Tool and device telemetry, timestamps, and signals that align with video for richer analytics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What EMMA is not -->
+    <section class="boundaries" id="boundaries">
+        <div class="section-header">
+            <h2>What EMMA<sup>&reg;</sup> Is Not</h2>
+        </div>
+        <div class="section-content">
+            <div class="not-card reveal" data-delay="0">
+                <p class="not-lead">EMMA<sup>&reg;</sup> is a documentation and procedural intelligence platform — <strong>not a diagnostic system</strong>. It does not provide intra&#8209;procedural guidance, diagnostic interpretation, or therapeutic recommendations. All outputs are drafts for clinician review.</p>
+            </div>
+        </div>
+    </section>
+{% endblock %}

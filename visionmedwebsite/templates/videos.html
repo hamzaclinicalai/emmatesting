@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Video Library — VisionMed{% endblock %}
+
+{% block content %}
+    <!-- Page hero -->
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <h1>VisionMed Video Library</h1>
+        </div>
+    </section>
+
+    <!-- Video content or access form -->
+    {% if unauthorized %}
+    <section class="why section-block bg-alt1" id="access-form">
+        <div class="section-header">
+            <h2>Access Protected Content</h2>
+        </div>
+        <div class="section-content">
+            <p>Enter the access key to unlock our video library.</p>
+            <form method="post" class="access-form">
+                <input type="password" name="key" class="password-input" placeholder="Access Key" required>
+                <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem;">Submit</button>
+            </form>
+            {% if error %}
+            <p class="error">Incorrect key. Please try again.</p>
+            {% endif %}
+        </div>
+    </section>
+    {% else %}
+    <section class="features section-block bg-alt1" id="videos">
+        <div class="section-header">
+            <h2>Featured Videos</h2>
+        </div>
+        <div class="section-content">
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/8kfjAJzOgOo" title="Introducing EMMA® (Expert Multimodal Medical Agent) by VisionMed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/3chdyb51zAc" title="EMMA® - The Expert Multimodal Medical Agent for Laparoscopic Surgery | VisionMed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/phWyWM3oX8g" title="EMMA® - The Expert Multimodal Medical Agent for GI Endoscopy | VisionMed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/aMwSK3-j9eo" title="EMMA® - The Expert Multimodal Medical Agent for Angiography | VisionMed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/mgnssBI6f2g" title="EMMA® - The Expert Multimodal Medical Agent for Orthopedics | VisionMed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+{% endblock %}

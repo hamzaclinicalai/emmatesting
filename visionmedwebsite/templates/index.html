@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}VisionMed — EMMA® Procedural Intelligence Platform{% endblock %}
+
+{% block content %}
+    <!-- Scroll-driven video hero: scrolling scrubs through the EMMA pipeline film -->
+    <section class="scrolly" id="hero"
+             data-scroll-video
+             data-video-src="{{ url_for('static', filename='video/emma-scroll.mp4') }}"
+             data-video-poster="{{ url_for('static', filename='video/emma-scroll-poster.jpg') }}"
+             data-video-duration="14">
+        <div class="scrolly-sticky">
+            <video class="scrolly-video" muted playsinline preload="auto"
+                   poster="{{ url_for('static', filename='video/emma-scroll-poster.jpg') }}">
+                <source src="{{ url_for('static', filename='video/emma-scroll.mp4') }}" type="video/mp4">
+                <source src="{{ url_for('static', filename='video/emma-scroll.webm') }}" type="video/webm">
+            </video>
+            <div class="scrolly-shade" aria-hidden="true"></div>
+
+            <!-- Step 1: the brutally simple statement -->
+            <div class="scrolly-step" data-step-range="0,0.27">
+                <img src="{{ url_for('static', filename='images/newlogo2.webp') }}" alt="VisionMed" class="scrolly-logo" />
+                <h1>EMMA<sup>&reg;</sup> converts procedural video into structured documentation, workflow intelligence, analytics, and time&#8209;stamped procedural insights.</h1>
+                <div class="hero-chips">
+                    <span class="chip">Device agnostic</span>
+                    <span class="chip">Procedure agnostic</span>
+                    <span class="chip">OEM integrated</span>
+                    <span class="chip">Enterprise deployable</span>
+                </div>
+            </div>
+
+            <!-- Step 2: inputs feed one layer -->
+            <div class="scrolly-step" data-step-range="0.27,0.51">
+                <h2>Every procedural input. One intelligence layer.</h2>
+                <p>Video, audio, and device metadata stream into the EMMA<sup>&reg;</sup> layer — a purpose&#8209;built, multimodal procedural intelligence platform that analyzes each case as a continuous process.</p>
+            </div>
+
+            <!-- Step 3: structured outputs -->
+            <div class="scrolly-step" data-step-range="0.51,0.76">
+                <h2>Structured outputs, ready for your workflow.</h2>
+                <p>Draft procedure notes for clinician review, time&#8209;stamped event timelines, and workflow analytics — API&#8209;enabled and compatible with the systems you already run.</p>
+            </div>
+
+            <!-- Step 4: enterprise / OEM -->
+            <div class="scrolly-step" data-step-range="0.76,1">
+                <h2>Built for OEM and enterprise ecosystems.</h2>
+                <p>An embedded intelligence layer with a modular architecture — designed to slot into OEM platforms, EHR systems, and enterprise analytics without disrupting how procedures are performed.</p>
+                <div class="hero-buttons">
+                    <a href="/oem" class="btn btn-primary">Why OEMs Partner With VisionMed</a>
+                    <a href="/fields-of-use" class="btn btn-secondary">Explore Fields of Use</a>
+                </div>
+            </div>
+
+            <div class="scrolly-progress" aria-hidden="true"><span></span></div>
+            <div class="scrolly-hint" aria-hidden="true">Scroll<br>&#9662;</div>
+        </div>
+    </section>
+
+    <!-- About VisionMed -->
+    <section class="why" id="why">
+        <div class="section-header">
+            <h2>About VisionMed</h2>
+        </div>
+        <div class="section-content">
+            <div class="why-grid">
+                <div class="why-hero-card reveal" data-delay="0">
+                    <div class="why-kicker">Who we are</div>
+                    <h3 class="why-headline">The documentation and procedural intelligence layer for medical procedures.</h3>
+                    <p class="why-subtext">VisionMed is an AI platform company building next&#8209;generation documentation and procedural intelligence infrastructure for OEM and healthcare ecosystems. Our EMMA<sup>&reg;</sup> platform is a purpose&#8209;built, multimodal procedural AI architecture engineered for clinical accuracy, enterprise deployment, and scale.</p>
+                    <div class="why-pills">
+                        <span class="pill">Embedded intelligence layer</span>
+                        <span class="pill">Modular architecture</span>
+                        <span class="pill">API-enabled outputs</span>
+                        <span class="pill">Existing workflow compatible</span>
+                    </div>
+                </div>
+                <div class="why-cards">
+                    <div class="why-card reveal" data-delay="120">
+                        <h4>Procedural video is underutilized</h4>
+                        <p>Most cases generate rich visual data, but almost none of it becomes searchable, analyzable clinical intelligence.</p>
+                    </div>
+                    <div class="why-card reveal" data-delay="200">
+                        <h4>Documentation should be automatic</h4>
+                        <p>Documentation and insight should be consistent, structured, and integrated into the workflow — not an after&#8209;hours burden.</p>
+                    </div>
+                    <div class="why-card reveal" data-delay="280">
+                        <h4>Recurring software value for devices</h4>
+                        <p>EMMA<sup>&reg;</sup> turns procedural platforms into sources of structured data, workflow intelligence, and recurring software revenue.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What EMMA does -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <img src="{{ url_for('static', filename='images/emmalogotransparent.webp') }}" alt="EMMA Logo" class="section-logo" />
+            <p class="section-subtitle">The EMMA<sup>&reg;</sup> Procedural Intelligence Platform</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>The Problem</h3>
+                <p>Clinical procedures generate vast amounts of rich video and device data, yet documentation, quality review, and training remain largely manual. Most procedural intelligence is never captured, structured, or reused — creating inefficiency, variability, and lost insight at scale.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Our Patent&#8209;Pending Platform</h3>
+                <p><strong>EMMA<sup>&reg;</sup></strong> analyzes live or recorded procedural video to generate structured documentation, event timelines, and analytics. It integrates into existing clinical workflows and OEM ecosystems without disrupting how procedures are performed.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Multimodal by Design</h3>
+                <p>EMMA<sup>&reg;</sup> is a multimodal procedural intelligence platform: it combines video, audio, and device metadata with context persistence to produce accurate, clinician&#8209;reviewed outputs for documentation, quality assurance, and training.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Enterprise Deployable</h3>
+                <p>Device&#8209;agnostic and lightweight, EMMA<sup>&reg;</sup> deploys via edge, cloud, or hybrid architecture across specialties and procedural workflows — with API&#8209;enabled outputs and regulatory&#8209;aligned development pathways.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How Deployment Works -->
+    <section class="deployment" id="deployment">
+        <div class="section-header">
+            <h2>How Deployment Works</h2>
+            <p class="section-subtitle">A simple architecture that slots into your ecosystem.</p>
+        </div>
+        <div class="pipeline">
+            <div class="pipeline-col reveal" data-delay="0">
+                <div class="pipeline-tag">Inputs</div>
+                <ul class="custom-list">
+                    <li>Procedural video — endoscopic, robotic, in&#8209;room, first&#8209;person</li>
+                    <li>Multimodal feeds — audio and device telemetry</li>
+                    <li>Relevant clinical context fields</li>
+                </ul>
+            </div>
+            <div class="pipeline-arrow" aria-hidden="true">&rarr;</div>
+            <div class="pipeline-col pipeline-core reveal" data-delay="120">
+                <div class="pipeline-tag">EMMA<sup>&reg;</sup> Layer</div>
+                <ul class="custom-list">
+                    <li>Continuous case analysis</li>
+                    <li>Phase and event segmentation</li>
+                    <li>Documentation generation</li>
+                    <li>Structured output assembly</li>
+                </ul>
+            </div>
+            <div class="pipeline-arrow" aria-hidden="true">&rarr;</div>
+            <div class="pipeline-col reveal" data-delay="240">
+                <div class="pipeline-tag">Outputs</div>
+                <ul class="custom-list">
+                    <li>Draft operative notes for clinician review</li>
+                    <li>Time&#8209;stamped event timelines</li>
+                    <li>Workflow and quality analytics</li>
+                    <li>Procedural metadata — API&#8209;enabled for enterprise integration</li>
+                </ul>
+            </div>
+        </div>
+        <p class="footnote">Edge, cloud, or hybrid deployment. No changes to how procedures are performed.</p>
+    </section>
+
+    <!-- Fields of Use teaser -->
+    <section class="fou-teaser" id="fields-of-use">
+        <div class="section-header">
+            <h2>Licensed by Field of Use</h2>
+            <p class="section-subtitle">EMMA<sup>&reg;</sup> is licensed across ten separately licensable fields of use, spanning robotic, manual, endoscopic, and image&#8209;guided procedures.</p>
+        </div>
+        <div class="section-content">
+            <div class="fields-grid" aria-label="Fields of use">
+                <a class="field-card reveal" data-delay="0" href="/fields-of-use#fou-1">Robotic&#8209;Assisted Surgery &amp; Endoluminal Navigation</a>
+                <a class="field-card reveal" data-delay="40" href="/fields-of-use#fou-2">Manual Laparoscopic &amp; Rigid&#8209;Endoscopic Surgery</a>
+                <a class="field-card reveal" data-delay="80" href="/fields-of-use#fou-3">Gastrointestinal Endoscopy</a>
+                <a class="field-card reveal" data-delay="120" href="/fields-of-use#fou-4">Pulmonary Endoscopy</a>
+                <a class="field-card reveal" data-delay="160" href="/fields-of-use#fou-5">Image&#8209;Guided Therapy</a>
+                <a class="field-card reveal" data-delay="200" href="/fields-of-use#fou-6">Arthroscopy</a>
+                <a class="field-card reveal" data-delay="240" href="/fields-of-use#fou-7">Ophthalmology</a>
+                <a class="field-card reveal" data-delay="280" href="/fields-of-use#fou-8">Neurosurgery &amp; Spine</a>
+                <a class="field-card reveal" data-delay="320" href="/fields-of-use#fou-9">ENT &amp; Head &amp; Neck</a>
+                <a class="field-card reveal" data-delay="360" href="/fields-of-use#fou-10">Ultrasound &amp; Point&#8209;of&#8209;Care Imaging</a>
+            </div>
+            <div class="center-cta">
+                <a href="/fields-of-use" class="btn btn-secondary">View All Fields of Use</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why OEMs teaser -->
+    <section class="oem-teaser" id="oem">
+        <div class="section-header">
+            <h2>Why OEMs Partner With VisionMed</h2>
+        </div>
+        <div class="section-content">
+            <div class="info-grid oem-grid">
+                <div class="info-card reveal" data-delay="0">
+                    <h3>Recurring Software Revenue</h3>
+                    <p>Add a recurring intelligence layer to installed hardware — new software value on every procedure.</p>
+                </div>
+                <div class="info-card reveal" data-delay="80">
+                    <h3>Ecosystem Differentiation</h3>
+                    <p>Embedded procedural intelligence that differentiates your platform in competitive capital cycles.</p>
+                </div>
+                <div class="info-card reveal" data-delay="160">
+                    <h3>Structured Procedural Data</h3>
+                    <p>Every case becomes structured, analyzable data — for your customers and your ecosystem.</p>
+                </div>
+                <div class="info-card reveal" data-delay="240">
+                    <h3>Reduced Documentation Burden</h3>
+                    <p>Draft documentation and analytics that lighten clinician workload without changing the procedure.</p>
+                </div>
+            </div>
+            <div class="center-cta">
+                <a href="/oem" class="btn btn-secondary">See the OEM Partnership Case</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- What we are NOT -->
+    <section class="boundaries" id="boundaries">
+        <div class="section-header">
+            <h2>Designed Boundaries</h2>
+        </div>
+        <div class="section-content">
+            <div class="not-card reveal" data-delay="0">
+                <p class="not-lead">EMMA<sup>&reg;</sup> is designed as a documentation and procedural intelligence platform — <strong>not a diagnostic system</strong>.</p>
+                <ul class="custom-list">
+                    <li>No diagnostic interpretation of medical data</li>
+                    <li>No intra&#8209;procedural guidance or therapeutic recommendations</li>
+                    <li>No autonomous clinical decision&#8209;making</li>
+                    <li>All outputs are drafts for licensed clinician review</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Platform Overview — VisionMed{% endblock %}
+
+{% block content %}
+    <!-- Page hero -->
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <h1>Platform Overview</h1>
+            <p>Enterprise procedural intelligence infrastructure — from procedural inputs to structured, API&#8209;enabled outputs.</p>
+        </div>
+    </section>
+
+    <!-- Platform overview description -->
+    <section class="why section-block bg-alt1" id="platform-overview">
+        <div class="section-header">
+            <h2>The EMMA<sup>&reg;</sup> Platform</h2>
+        </div>
+        <div class="section-content">
+            <p>EMMA<sup>&reg;</sup> transforms raw procedural data into structured, reviewable clinical information. The platform is built as an embedded intelligence layer with a modular architecture, designed to integrate into existing procedural environments, OEM ecosystems, and enterprise systems without disrupting workflows or device ecosystems.</p>
+        </div>
+    </section>
+
+    <!-- How deployment works -->
+    <section class="deployment section-block bg-alt2" id="deployment">
+        <div class="section-header">
+            <h2>How Deployment Works</h2>
+        </div>
+        <div class="pipeline">
+            <div class="pipeline-col reveal" data-delay="0">
+                <div class="pipeline-tag">Inputs</div>
+                <ul class="custom-list">
+                    <li>Procedural video — endoscopy, arthroscopy, robotic systems, in&#8209;room cameras</li>
+                    <li>Optional audio signals</li>
+                    <li>Device and system metadata</li>
+                    <li>Relevant clinical context fields</li>
+                </ul>
+            </div>
+            <div class="pipeline-arrow" aria-hidden="true">&rarr;</div>
+            <div class="pipeline-col pipeline-core reveal" data-delay="120">
+                <div class="pipeline-tag">EMMA<sup>&reg;</sup> Layer</div>
+                <ul class="custom-list">
+                    <li>Continuous case analysis</li>
+                    <li>Phase and event segmentation</li>
+                    <li>Documentation generation</li>
+                    <li>Structured output assembly</li>
+                </ul>
+            </div>
+            <div class="pipeline-arrow" aria-hidden="true">&rarr;</div>
+            <div class="pipeline-col reveal" data-delay="240">
+                <div class="pipeline-tag">Outputs</div>
+                <ul class="custom-list">
+                    <li>Draft operative notes for clinician review</li>
+                    <li>Time&#8209;stamped event timelines</li>
+                    <li>Workflow and quality analytics</li>
+                    <li>Procedural metadata for enterprise integration</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analysis across time -->
+    <section class="features section-block bg-alt3" id="analysis">
+        <div class="section-header">
+            <h2>Analysis Across Time</h2>
+        </div>
+        <div class="section-content">
+            <p>Rather than analyzing isolated frames or moments, EMMA<sup>&reg;</sup> analyzes procedural data as a continuous process across the duration of a case. This enables identification of procedural phases, events, and transitions with preserved context — the foundation for reliable documentation and analytics.</p>
+        </div>
+    </section>
+
+    <!-- Integration & Deployment -->
+    <section class="features section-block bg-alt4" id="integration-deployment">
+        <div class="section-header">
+            <h2>Integration &amp; Deployment</h2>
+        </div>
+        <div class="section-content">
+            <p>EMMA<sup>&reg;</sup> is device&#8209;agnostic and designed to integrate with existing video sources, clinical systems, and enterprise environments. Outputs are API&#8209;enabled for downstream integration into EHR systems, quality programs, and enterprise analytics. Deployment options support edge, cloud, or hybrid configurations depending on partner requirements — with no changes to how procedures are performed.</p>
+            <div class="why-pills center-pills">
+                <span class="pill">OEM integrated</span>
+                <span class="pill">Device agnostic</span>
+                <span class="pill">Modular architecture</span>
+                <span class="pill">API-enabled outputs</span>
+                <span class="pill">Enterprise deployable</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scope note -->
+    <section class="boundaries section-block bg-alt5" id="scope">
+        <div class="section-header">
+            <h2>Platform Scope</h2>
+        </div>
+        <div class="section-content">
+            <p>EMMA<sup>&reg;</sup> is designed as a documentation and procedural intelligence platform, not a diagnostic system. Demonstrations, validation data, architecture, and deployment details are shared privately under NDA.</p>
+        </div>
+    </section>
+{% endblock %}
